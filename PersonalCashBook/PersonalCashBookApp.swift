@@ -6,12 +6,34 @@
 //
 
 import SwiftUI
+import FirebaseCore
 
 @main
 struct PersonalCashBookApp: App {
+    @StateObject private var authService = AuthenticationService()
+
+    init() {
+        FirebaseApp.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(authService)
+        }
+    }
+}
+
+struct RootView: View {
+    @EnvironmentObject var authService: AuthenticationService
+
+    var body: some View {
+        Group {
+            if authService.isAuthenticated {
+                MainTabView()
+            } else {
+                LoginView()
+            }
         }
     }
 }
